@@ -1,0 +1,103 @@
+/* src/components/VideoScrollAnimation.css */
+
+.video-scroll-animation-section {
+  position: absolute; /* positioned within a hero wrapper */
+  inset: 0;           /* cover the hero wrapper */
+  width: 100%;
+  height: 100%;       /* Fill the hero wrapper */
+  overflow: hidden;   /* Hide anything that spills out */
+  background-color: lch(25.17% 38.7 65.48); /* Fallback */
+  box-sizing: border-box; /* Make sizing predictable */
+  z-index: 0;         /* Keep behind hero content */
+  pointer-events: none; /* Allow clicks through to overlaid hero content */
+}
+
+/* Base styles for all animated content (videos and text) */
+.animation-video,
+.animation-content {
+  position: absolute; /* Allows precise positioning within the parent */
+  inset: 0;           /* top:0; right:0; bottom:0; left:0 */
+  width: 100%;        /* Fill the parent horizontally */
+  height: 100%;       /* Fill the parent vertically */
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* Video-specific rules to avoid overflow and preserve aspect ratio */
+.animation-video {
+  display: block;       /* Prevent inline video whitespace issues */
+  width: auto;          /* allow min-width/min-height to drive sizing */
+  height: 100%;
+  min-width: 100%;      /* ensures video always covers container horizontally */
+  min-height: 100%;     /* ensures video always covers container vertically */
+  object-fit: cover;    /* Crop to cover while preserving aspect ratio */
+  left: 50%;
+  transform: translateX(-50%); /* center when min-width causes overflow */
+}
+
+/* For swipe-up effect we position videos stacked vertically and animate translateY */
+.video-1 {
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+.video-2 {
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+/* Text styles */
+.animation-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box; /* Include padding in element's total width/height */
+  z-index: 2; /* Text appears above videos */
+  pointer-events: auto; /* Allow interactions with overlaid content */
+}
+
+.animation-content h2 {
+  font-size: 3.5em; /* Large heading */
+  margin-bottom: 0.5em;
+  /* use the LCH fade color with alpha (70%) as requested */
+  text-shadow: 2px 2px 8px lch(25.17% 38.7 65.48 / 0.7);
+}
+
+.animation-content p {
+  font-size: 1.5em;
+  max-width: 800px;
+  line-height: 1.6;
+  /* subtle highlight tuned toward the fade color (LCH) */
+  text-shadow: 1px 1px 4px lch(25.17% 38.7 65.48 / 0.9);
+}
+
+/* Initial states before GSAP takes over */
+.video-1 {
+  /* Starts fully visible */
+  opacity: 1; /* visible on top */
+  z-index: 2; /* Video 1 above video 2 initially */
+}
+
+.video-2 {
+  /* Video 2 will be positioned offscreen initially; JS/GASP controls opacity */
+  opacity: 1; /* keep 1 so GSAP visibility is deterministic */
+  z-index: 1;
+}
+
+/* All text is initially hidden and slightly offset */
+.text-1, .text-2 {
+  opacity: 0; /* start hidden; GSAP will fade in */
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 768px) {
+  .animation-content h2 {
+    font-size: 2em;
+  }
+  .animation-content p {
+    font-size: 1em;
+  }
+}
